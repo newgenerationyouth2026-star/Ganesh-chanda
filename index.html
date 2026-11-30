@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com">
+<link rel="preconnect" href="https://firestore.googleapis.com">
+<link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
+<link rel="dns-prefetch" href="https://firestore.googleapis.com">
+<title>New Generation Youth — Chanda Ledger</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rozha+One&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ivory:#FBF3E6;
+    --paper:#FFFDF8;
+    --maroon:#7A1F2B;
+    --maroon-dark:#5C1620;
+    --gold:#C89B3C;
+    --gold-soft:#E9D9AE;
+    --ink:#2B1B14;
+    --ink-soft:#6B584C;
+    --green:#3F6B4A;
+    --green-bg:#E7EFE7;
+    --amber:#B5762A;
+    --amber-bg:#F7EADA;
+    --line:#E7DCC7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 0 60px;}
+
+  header{
+    background:linear-gradient(135deg,var(--maroon) 0%,var(--maroon-dark) 50%,var(--maroon) 100%);
+    background-size:200% 200%;
+    animation: headerShimmer 8s ease-in-out infinite;
+    color:var(--ivory);
+    padding:26px 20px 20px;
+    text-align:center;
+    border-bottom:3px solid var(--gold);
+    position:relative;
+  }
+  @keyframes headerShimmer{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+  .motif{opacity:.85;}
+  .motif-row .motif:nth-child(1) path:first-child,
+  .motif-row .motif:nth-child(3) path:first-child{
+    animation: flicker 2.4s ease-in-out infinite;
+    transform-origin:center bottom;
+  }
+  .motif-row .motif:nth-child(3) path:first-child{ animation-delay:.6s; }
+  @keyframes flicker{
+    0%, 100%{ opacity:1; transform:scale(1) translateY(0); }
+    50%{ opacity:.7; transform:scale(.92) translateY(1px); }
+  }
+  header h1{
+    font-family:'Rozha One', serif;
+    font-weight:400;
+    font-size:clamp(26px,7vw,38px);
+    margin:8px 0 4px;
+    letter-spacing:.5px;
+  }
+  header p.sub{margin:0 0 10px;color:var(--gold-soft);font-size:14px;letter-spacing:.3px;}
+  .motif-row{display:flex;justify-content:center;gap:14px;margin-bottom:4px;}
+
+  .user-bar{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    font-size:12.5px;
+    color:var(--gold-soft);
+    margin-top:4px;
+  }
+  .user-bar button{
+    background:none;
+    border:1px solid rgba(233,217,174,.5);
+    color:var(--gold-soft);
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:'Work Sans',sans-serif;
+  }
+
+  /* Auth screen */
+  #authScreen{
+    max-width:400px;
+    margin:40px auto;
+    padding:0 20px;
+    animation: authScreenIn .5s ease-out 1.9s both;
+  }
+  @keyframes authScreenIn{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  #authScreen .card{
+    animation: cardPop .55s cubic-bezier(.22,1,.36,1) 1.98s both;
+  }
+  @keyframes cardPop{
+    from{ opacity:0; transform:translateY(24px) scale(.97); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:20px;
+    margin-bottom:18px;
+  }
+  .card h2{
+    font-family:'Rozha One',serif;
+    font-weight:400;
+    font-size:20px;
+    margin:0 0 14px;
+    color:var(--maroon);
+  }
+  form .row{display:flex;gap:10px;margin-bottom:12px;}
+  form .row > div{flex:1;}
+  label{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px;}
+  input[type=text], input[type=tel], input[type=number], input[type=date], input[type=email], input[type=password]{
+    width:100%;
+    padding:10px 11px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    font-family:'Work Sans',sans-serif;
+    font-size:15px;
+    background:var(--ivory);
+    color:var(--ink);
+  }
+  input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,60,.25);transition:box-shadow .2s ease, border-color .2s ease;}
+  .btn-primary{
+    width:100%;
+    padding:12px;
+    background:var(--maroon);
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    font-family:'Work Sans',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:4px;
+    transition:background .2s ease, transform .12s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{background:var(--maroon-dark);}
+  .btn-primary:active:not(:disabled){transform:scale(.98);}
+  .btn-primary:disabled{opacity:.7;cursor:default;}
+  .btn-primary:disabled::after{
+    content:'';
+    display:inline-block;
+    width:14px;height:14px;
+    margin-left:8px;
+    border:2px solid rgba(255,255,255,.4);
+    border-top-color:#fff;
+    border-radius:50%;
+    vertical-align:middle;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .switch-link{
+    text-align:center;
+    margin-top:14px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .switch-link button{
+    background:none;
+    border:none;
+    color:var(--maroon);
+    font-weight:600;
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:13.5px;
+    font-family:'Work Sans',sans-serif;
+    padding:0;
+  }
+  .auth-error{
+    background:var(--amber-bg);
+    color:var(--amber);
+    border-radius:5px;
+    padding:9px 12px;
+    font-size:13px;
+    margin-bottom:12px;
+    display:none;
+  }
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:18px 16px 4px;}
+  @media(min-width:560px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat-card{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:14px 14px 12px;}
+  .stat-card.expense{border-left-color:var(--maroon);}
+  .stat-card.pending{border-left-color:var(--amber);}
+  .stat-card.balance{border-left-color:var(--green);}
+  .stat-card .label{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
+  .stat-card .value{font-size:21px;font-weight:700;color:var(--ink);}
+
+  .tabs{display:flex;margin:20px 16px 0;border-bottom:1px solid var(--line);}
+  .tab-btn{flex:1;background:none;border:none;padding:12px 8px;font-family:'Work Sans',sans-serif;font-size:15px;font-weight:600;color:var(--ink-soft);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;}
+  .tab-btn.active{color:var(--maroon);border-bottom-color:var(--maroon);}
+  .view{padding:18px 16px 0;display:none;}
+  .view.active{display:block;}
+
+  .toggle-group{display:flex;gap:8px;}
+  .toggle-btn{flex:1;padding:9px 6px;border:1px solid var(--line);background:var(--ivory);border-radius:5px;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+  .toggle-btn.sel-mode.selected{background:var(--gold);border-color:var(--gold);color:var(--maroon-dark);}
+  .toggle-btn.sel-emode.selected{background:var(--gold);border-color:var(--gold);color:var(--maroon-dark);}
+  .toggle-btn.sel-status.selected{background:var(--green);border-color:var(--green);color:#fff;}
+
+  .search-row{display:flex;gap:8px;margin-bottom:14px;}
+  .search-row input{flex:1;}
+  .filter-chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+  .chip{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--ivory);font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+  .chip.active{background:var(--maroon);border-color:var(--maroon);color:#fff;}
+
+  .entry{border:1px solid var(--line);border-radius:6px;padding:12px 13px;margin-bottom:10px;background:var(--ivory);}
+  .entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .entry-name{font-weight:600;font-size:15px;}
+  .entry-amount{font-weight:700;font-size:16px;color:var(--maroon);white-space:nowrap;}
+  .entry-meta{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;}
+  .badge.cash{background:var(--gold-soft);color:var(--maroon-dark);}
+  .badge.upi{background:#DCE7F0;color:#2A4A63;}
+  .badge.completed{background:var(--green-bg);color:var(--green);}
+  .badge.pending{background:var(--amber-bg);color:var(--amber);}
+  .entry-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .link-btn{background:none;border:none;padding:0;font-family:'Work Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;}
+  .link-btn.complete{color:var(--green);}
+  .link-btn.revert{color:var(--amber);}
+  .link-btn.del{color:var(--maroon);}
+  .link-btn.wa{color:#1F8A4C;}
+  .link-btn.edit{color:#2A5C8A;}
+  #dPostAddAction{margin-top:12px;}
+  .post-add-box{
+    background:var(--green-bg);
+    border:1px solid var(--green);
+    border-radius:6px;
+    padding:12px 14px;
+    font-size:13.5px;
+    color:var(--ink);
+  }
+  .post-add-box a.link-btn.wa{
+    display:inline-block;
+    margin-top:6px;
+    font-size:13.5px;
+  }
+
+  /* Ganesh idol intro splash */
+  #introOverlay{
+    position:fixed; inset:0; z-index:9999;
+    background:linear-gradient(135deg,var(--maroon) 0%,var(--maroon-dark) 60%,var(--maroon) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+    pointer-events:none;
+    animation: introFade 2.8s ease forwards;
+  }
+  .intro-ganesh{
+    animation: introPop 1s cubic-bezier(.22,1,.36,1) both;
+    filter:drop-shadow(0 0 20px rgba(200,155,60,.55));
+  }
+  .intro-caption{
+    font-family:'Rozha One',serif;
+    color:var(--gold-soft);
+    font-size:21px;
+    letter-spacing:.5px;
+    opacity:0;
+    animation: introTextIn .6s ease .55s forwards;
+  }
+  @keyframes introPop{
+    0%{ opacity:0; transform:scale(.4) rotate(-8deg); }
+    60%{ opacity:1; transform:scale(1.08) rotate(2deg); }
+    100%{ opacity:1; transform:scale(1) rotate(0deg); }
+  }
+  @keyframes introTextIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes introFade{
+    0%{ opacity:1; }
+    68%{ opacity:1; }
+    100%{ opacity:0; visibility:hidden; }
+  }
+  .empty{text-align:center;padding:30px 10px;color:var(--ink-soft);font-size:14px;}
+  .note{font-size:12px;color:var(--ink-soft);text-align:center;padding:16px 20px 0;line-height:1.5;}
+  #appScreen{display:none;}
+  body:not(.is-admin) .admin-only{display:none !important;}
+  body.is-admin .volunteer-only{display:none !important;}
+  .role-note{background:var(--amber-bg);color:var(--amber);border-radius:5px;padding:10px 12px;font-size:13px;margin:0 0 18px;}
+  #upiBox{display:none;border:1px dashed var(--gold);border-radius:6px;padding:12px;margin-bottom:12px;text-align:center;}
+  #upiQrImg{display:none;width:100%;max-width:260px;margin:0 auto 8px;background:#fff;}
+  .upi-box-text{font-size:13px;color:var(--ink-soft);margin-bottom:10px;overflow-wrap:anywhere;}
+  #upiBox label{text-align:left;}
+  input[type=file]{width:100%;font-size:13px;}
+  .modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(43,27,20,.75);overflow:auto;padding:20px 14px;}
+  .modal.open{display:block;}
+  .modal-box{max-width:480px;margin:0 auto;background:var(--paper);border-radius:8px;padding:14px;}
+  .modal-box img{display:block;width:100%;border:1px solid var(--line);}
+  .modal-actions{display:flex;gap:8px;margin-top:10px;}
+  .modal-actions .btn-primary{text-align:center;text-decoration:none;}
+  .entry-meta{overflow-wrap:anywhere;}
+  @media print{
+    body.printing > *:not(#viewer){display:none !important;}
+    body.printing{background:#fff;}
+    body.printing #viewer{position:static;background:none;padding:0;}
+    body.printing .modal-box{max-width:130mm;padding:0;}
+    body.printing .modal-actions{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="introOverlay">
+  <svg class="intro-ganesh" viewBox="0 0 200 220" width="140" height="154" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="42" cy="98" rx="34" ry="44" fill="var(--gold)" stroke="var(--maroon-dark)" stroke-width="2" transform="rotate(-18 42 98)"/>
+    <ellipse cx="158" cy="98" rx="34" ry="44" fill="var(--gold)" stroke="var(--maroon-dark)" stroke-width="2" transform="rotate(18 158 98)"/>
+    <path d="M76,46 L100,16 L124,46 Z" fill="var(--gold)" stroke="var(--maroon-dark)" stroke-width="2"/>
+    <circle cx="100" cy="14" r="7" fill="var(--gold)" stroke="var(--maroon-dark)" stroke-width="2"/>
+    <circle cx="100" cy="92" r="52" fill="var(--gold)" stroke="var(--maroon-dark)" stroke-width="2"/>
+    <ellipse cx="83" cy="88" rx="5" ry="7" fill="var(--maroon-dark)"/>
+    <ellipse cx="117" cy="88" rx="5" ry="7" fill="var(--maroon-dark)"/>
+    <circle cx="100" cy="62" r="4" fill="var(--maroon-dark)"/>
+    <path d="M96,132 C90,152 60,152 65,177 C68,197 96,196 100,180" fill="none" stroke="var(--gold)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M96,132 C90,152 60,152 65,177 C68,197 96,196 100,180" fill="none" stroke="var(--maroon-dark)" stroke-width="2"/>
+    <circle cx="101" cy="183" r="11" fill="var(--gold-soft)" stroke="var(--maroon-dark)" stroke-width="2"/>
+  </svg>
+  <div class="intro-caption">Ganpati Bappa Morya 🙏</div>
+</div>
+<script>
+  document.getElementById('introOverlay').addEventListener('animationend', function(e){
+    if(e.animationName === 'introFade'){ this.remove(); }
+  });
+</script>
+
+<header>
+  <div class="motif-row">
+    <svg class="motif" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3C10 7 8 9 8 13a4 4 0 0 0 8 0c0-4-2-6-4-10Z" stroke="#E9D9AE" stroke-width="1.4"/><ellipse cx="12" cy="20" rx="6" ry="1.4" fill="#C89B3C" opacity=".5"/></svg>
+    <svg class="motif" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#E9D9AE" stroke-width="1.4"/><circle cx="12" cy="12" r="2.4" fill="#C89B3C"/></svg>
+    <svg class="motif" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3C10 7 8 9 8 13a4 4 0 0 0 8 0c0-4-2-6-4-10Z" stroke="#E9D9AE" stroke-width="1.4"/><ellipse cx="12" cy="20" rx="6" ry="1.4" fill="#C89B3C" opacity=".5"/></svg>
+  </div>
+  <h1>New Generation Youth</h1>
+  <p class="sub">Chanda Collection Ledger</p>
+  <div class="user-bar" id="userBar" style="display:none;">
+    <span id="userEmailLabel"></span>
+    <strong id="roleLabel"></strong>
+    <button id="logoutBtn">Log out</button>
+  </div>
+</header>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen">
+  <div class="card">
+    <h2 id="authTitle">Log in</h2>
+    <div class="auth-error" id="authError"></div>
+    <form id="authForm">
+      <div class="row">
+        <div>
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required placeholder="At least 6 characters" minlength="6">
+        </div>
+      </div>
+      <button type="submit" class="btn-primary" id="authSubmitBtn">Log in</button>
+    </form>
+    <div class="switch-link">
+      <span id="switchText">Don't have an account?</span>
+      <button type="button" id="switchModeBtn">Sign up</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="appScreen">
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat-card"><div class="label">Total Collected</div><div class="value" id="statCollected">₹0</div></div>
+    <div class="stat-card pending"><div class="label">Pending Amount</div><div class="value" id="statPending">₹0</div></div>
+    <div class="stat-card"><div class="label">Cash Collected</div><div class="value" id="statCash">₹0</div></div>
+    <div class="stat-card"><div class="label">UPI Collected</div><div class="value" id="statUpi">₹0</div></div>
+    <div class="stat-card expense"><div class="label">Total Expenses</div><div class="value" id="statExpenses">₹0</div></div>
+    <div class="stat-card balance"><div class="label">Balance in Hand</div><div class="value" id="statBalance">₹0</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="donations">Donations</button>
+    <button class="tab-btn" data-tab="expenses">Expenses</button>
+    <button class="tab-btn" data-tab="reports">Reports</button>
+    <button class="tab-btn admin-only" data-tab="audit">Audit</button>
+  </div>
+
+  <div class="view active" id="view-donations">
+    <div class="card">
+      <h2>Add a donation</h2>
+      <form id="donationForm">
+        <div class="row"><div>
+          <label for="dName">Donor name</label>
+          <input type="text" id="dName" required placeholder="e.g. Suresh Patil">
+        </div></div>
+        <div class="row">
+          <div><label for="dPhone">Phone (optional)</label><input type="tel" id="dPhone" placeholder="10-digit number"></div>
+          <div><label for="dAmount">Amount (₹)</label><input type="number" id="dAmount" min="1" step="1" required placeholder="0"></div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Payment mode</label>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn sel-mode selected" data-mode="cash">Cash</button>
+              <button type="button" class="toggle-btn sel-mode" data-mode="upi">UPI</button>
+            </div>
+          </div>
+          <div>
+            <label>Status</label>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn sel-status selected" data-status="completed">Completed</button>
+              <button type="button" class="toggle-btn sel-status" data-status="pending">Pending</button>
+            </div>
+          </div>
+        </div>
+        <div id="upiBox">
+          <img id="upiQrImg" alt="Organisation UPI QR code">
+          <div class="upi-box-text" id="upiQrText">The organisation QR code has not been added yet. Ask an admin to upload it.</div>
+          <label for="dUpiRef">UPI transaction reference (UTR) — required when Completed</label>
+          <input type="text" id="dUpiRef" maxlength="35" placeholder="e.g. 12-digit UTR number" autocomplete="off">
+        </div>
+        <div class="row"><div><label for="dDate">Date</label><input type="date" id="dDate" required></div></div>
+        <div class="row"><div><label for="dCollectedBy">Money collected by</label><input type="text" id="dCollectedBy" placeholder="e.g. Volunteer name"></div></div>
+        <button type="submit" class="btn-primary" id="dSubmitBtn">Add donation</button>
+        <button type="button" class="btn-primary" id="dCancelEditBtn" style="display:none;background:var(--ink-soft);margin-top:8px;">Cancel edit</button>
+      </form>
+      <div id="dPostAddAction"></div>
+    </div>
+
+    <div class="card admin-only">
+      <h2>Organisation UPI QR code</h2>
+      <form id="qrForm">
+        <div class="row"><div><label for="qrFile">QR code image</label><input type="file" id="qrFile" accept="image/*"></div></div>
+        <div class="row"><div><label for="qrUpiId">UPI ID shown under the QR (optional)</label><input type="text" id="qrUpiId" maxlength="80" placeholder="name@bank"></div></div>
+        <button type="submit" class="btn-primary" id="qrSubmitBtn">Save QR code</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Donor records</h2>
+      <div class="search-row"><input type="text" id="donorSearch" placeholder="Search name, receipt ID or UPI reference…"></div>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="completed">Completed</button>
+        <button class="chip" data-filter="pending">Pending</button>
+        <button class="chip" data-filter="cash">Cash</button>
+        <button class="chip" data-filter="upi">UPI</button>
+      </div>
+      <div id="donationList"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-expenses">
+    <div class="role-note volunteer-only">Only an admin can add, edit or delete expenses. You can view the records and bills.</div>
+    <div class="card admin-only">
+      <h2>Add an expense</h2>
+      <form id="expenseForm">
+        <div class="row"><div><label for="eDesc">Description</label><input type="text" id="eDesc" required placeholder="e.g. Decoration, Pandal, Prasad"></div></div>
+        <div class="row">
+          <div>
+            <label>Payment mode</label>
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn sel-emode selected" data-mode="cash">Cash</button>
+              <button type="button" class="toggle-btn sel-emode" data-mode="upi">UPI</button>
+            </div>
+          </div>
+          <div><label for="ePaidBy">Expense done by</label><input type="text" id="ePaidBy" placeholder="e.g. Volunteer name"></div>
+        </div>
+        <div class="row">
+          <div><label for="eAmount">Amount (₹)</label><input type="number" id="eAmount" min="1" step="1" required placeholder="0"></div>
+          <div><label for="eDate">Date</label><input type="date" id="eDate" required></div>
+        </div>
+        <div class="row"><div><label for="eProof">Bill photo (optional)</label><input type="file" id="eProof" accept="image/*"></div></div>
+        <button type="submit" class="btn-primary" id="eSubmitBtn">Add expense</button>
+        <button type="button" class="btn-primary" id="eCancelEditBtn" style="display:none;background:var(--ink-soft);margin-top:8px;">Cancel edit</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Expense records</h2>
+      <div id="expenseList"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-reports">
+    <div class="card">
+      <h2>Entire collection</h2>
+      <div class="stats" style="padding:0;grid-template-columns:1fr 1fr;">
+        <div class="stat-card"><div class="label">Total Collected (all days)</div><div class="value" id="reportGrandTotal">₹0</div></div>
+        <div class="stat-card pending"><div class="label">Days with collections</div><div class="value" id="reportDayCount">0</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Day-wise collection</h2>
+      <div id="dayWiseList"></div>
+    </div>
+    <div class="card">
+      <h2>Collected, expenses &amp; remaining (by person)</h2>
+      <div id="personSummaryList"></div>
+    </div>
+  </div>
+
+  <div class="view admin-only" id="view-audit">
+    <div class="card">
+      <h2>Audit trail</h2>
+      <div class="search-row"><input type="text" id="auditSearch" placeholder="Search by email, name or receipt ID…"></div>
+      <div id="auditList"></div>
+    </div>
+  </div>
+
+  <p class="note">Everyone who logs in sees the same live records. Volunteers can add donations; only admins can edit, delete or record expenses.</p>
+
+</div>
+</div>
+
+<div class="modal" id="viewer" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <img id="viewerImg" alt="">
+    <div class="modal-actions">
+      <a class="btn-primary" id="viewerDownload">Download</a>
+      <button type="button" class="btn-primary" id="viewerPrint">Print</button>
+      <button type="button" class="btn-primary" id="viewerClose" style="background:var(--ink-soft);">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  onAuthStateChanged, signOut, setPersistence, browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, getDoc, runTransaction, serverTimestamp,
+  onSnapshot, query, orderBy, limit
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC7kIp64I0B3J9Uw-XKjugfmxqSJiU6vpQ",
+  authDomain: "ganesh-chandha-4e58f.firebaseapp.com",
+  projectId: "ganesh-chandha-4e58f",
+  storageBucket: "ganesh-chandha-4e58f.firebasestorage.app",
+  messagingSenderId: "959935008808",
+  appId: "1:959935008808:web:eab3933ed55002c11a651d",
+  measurementId: "G-FT4NYZ7YXC"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+setPersistence(auth, browserLocalPersistence).catch(()=>{ /* falls back to default persistence */ });
+
+let data = { donations: [], expenses: [] };
+let currentMode = 'cash';
+let currentExpenseMode = 'cash';
+let currentStatus = 'completed';
+let currentFilter = 'all';
+let authMode = 'login'; // or 'signup'
+let editingDonationId = null;
+let editingExpenseId = null;
+let unsubscribers = [];
+let isAdmin = false;
+let upiSettings = null;
+let auditEntries = [];
+
+function todayStr(){
+  const n = new Date();
+  return new Date(n.getTime() - n.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+document.getElementById('dDate').value = todayStr();
+document.getElementById('eDate').value = todayStr();
+
+function formatINR(num){
+  num = Math.round(num);
+  const s = Math.abs(num).toString();
+  let last3 = s.substring(s.length-3);
+  const other = s.substring(0, s.length-3);
+  if(other !== '') last3 = ',' + last3;
+  const formatted = other.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last3;
+  return (num<0?'-':'') + '₹' + formatted;
+}
+function escapeHtml(str){ return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function fmtDate(dstr){
+  if(!dstr) return '';
+  const d = new Date(dstr+'T00:00:00');
+  return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+/* ---------- AUTH ---------- */
+const authForm = document.getElementById('authForm');
+const authTitle = document.getElementById('authTitle');
+const authSubmitBtn = document.getElementById('authSubmitBtn');
+const authError = document.getElementById('authError');
+const switchText = document.getElementById('switchText');
+const switchModeBtn = document.getElementById('switchModeBtn');
+
+function friendlyAuthError(code){
+  const map = {
+    'auth/invalid-email': 'That email address looks invalid.',
+    'auth/user-not-found': 'No account found with that email.',
+    'auth/wrong-password': 'Incorrect password.',
+    'auth/invalid-credential': 'Incorrect email or password.',
+    'auth/email-already-in-use': 'An account already exists with that email — try logging in instead.',
+    'auth/weak-password': 'Password should be at least 6 characters.',
+    'auth/too-many-requests': 'Too many attempts. Please wait a bit and try again.',
+    'auth/network-request-failed': 'No internet connection reached the server. Check your signal/WiFi and try again.',
+    'auth/timeout': 'That took too long, likely a weak connection. Please try again.'
+  };
+  return map[code] || 'Something went wrong. Please try again.';
+}
+
+function withTimeout(promise, ms){
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(()=> reject({code:'auth/timeout'}), ms))
+  ]);
+}
+
+switchModeBtn.addEventListener('click', ()=>{
+  authMode = authMode === 'login' ? 'signup' : 'login';
+  authTitle.textContent = authMode === 'login' ? 'Log in' : 'Sign up';
+  authSubmitBtn.textContent = authMode === 'login' ? 'Log in' : 'Create account';
+  switchText.textContent = authMode === 'login' ? "Don't have an account?" : 'Already have an account?';
+  switchModeBtn.textContent = authMode === 'login' ? 'Sign up' : 'Log in';
+  authError.style.display = 'none';
+});
+
+authForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  authError.style.display = 'none';
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  authSubmitBtn.disabled = true;
+  authSubmitBtn.textContent = authMode === 'login' ? 'Logging in…' : 'Creating account…';
+  try{
+    if(authMode === 'login'){
+      await withTimeout(signInWithEmailAndPassword(auth, email, password), 15000);
+    } else {
+      await withTimeout(createUserWithEmailAndPassword(auth, email, password), 15000);
+    }
+  }catch(err){
+    authError.textContent = friendlyAuthError(err.code);
+    authError.style.display = 'block';
+    authSubmitBtn.disabled = false;
+    authSubmitBtn.textContent = authMode === 'login' ? 'Log in' : 'Create account';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=> signOut(auth));
+
+window.addEventListener('offline', ()=>{
+  authError.textContent = 'No internet connection right now — connect to WiFi or mobile data to log in.';
+  authError.style.display = 'block';
+});
+if(!navigator.onLine){
+  authError.textContent = 'No internet connection right now — connect to WiFi or mobile data to log in.';
+  authError.style.display = 'block';
+}
+
+onAuthStateChanged(auth, (user)=>{
+  stopListeners();
+  setAdmin(false);
+  data = { donations: [], expenses: [] };
+  upiSettings = null;
+  resetDonationForm();
+  resetExpenseForm();
+  document.getElementById('dPostAddAction').innerHTML = '';
+  closeViewer();
+  renderAll(); renderQr();
+  if(user){
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    document.getElementById('userBar').style.display = 'flex';
+    document.getElementById('userEmailLabel').textContent = user.email;
+    authForm.reset();
+    authSubmitBtn.disabled = false;
+    authSubmitBtn.textContent = authMode === 'login' ? 'Log in' : 'Create account';
+    startListeners(user);
+  } else {
+    document.getElementById('authScreen').style.display = 'block';
+    document.getElementById('appScreen').style.display = 'none';
+    document.getElementById('userBar').style.display = 'none';
+  }
+});
+
+/* ---------- ROLES + LIVE SYNC ---------- */
+let unsubAudit = null;
+function stopListeners(){
+  unsubscribers.forEach(u=>u());
+  unsubscribers = [];
+}
+function setAdmin(value){
+  isAdmin = value;
+  document.body.classList.toggle('is-admin', value);
+  document.getElementById('roleLabel').textContent = value ? 'Admin' : 'Volunteer';
+  if(unsubAudit){ unsubAudit(); unsubAudit = null; }
+  auditEntries = [];
+  if(!value){
+    const active = document.querySelector('.tab-btn.active');
+    if(active && active.dataset.tab === 'audit') document.querySelector('.tab-btn[data-tab="donations"]').click();
+  }
+}
+function loadError(what){
+  return (err)=>{
+    console.error(err);
+    alert(`Could not load ${what} — check that the new Firestore rules are published.`);
+  };
+}
+function startListeners(user){
+  unsubscribers.push(onSnapshot(doc(db,'admins',user.uid), (snap)=>{
+    if(snap.exists() !== isAdmin){
+      setAdmin(snap.exists());
+      resetDonationForm(); resetExpenseForm();
+      if(isAdmin){
+        const aq = query(collection(db,'auditLog'), orderBy('at','desc'), limit(300));
+        unsubAudit = onSnapshot(aq, (s)=>{
+          auditEntries = s.docs.map(d=>d.data({ serverTimestamps:'estimate' }));
+          renderAudit();
+        }, loadError('the audit trail'));
+      }
+      renderAll();
+    }
+  }, loadError('your role')));
+  unsubscribers.push(()=>{ if(unsubAudit){ unsubAudit(); unsubAudit = null; } });
+
+  const donQ = query(collection(db, 'donations'), orderBy('date', 'desc'));
+  unsubscribers.push(onSnapshot(donQ, (snap)=>{
+    data.donations = snap.docs.map(d=>({ id: d.id, ...d.data({ serverTimestamps:'estimate' }) }));
+    renderAll();
+  }, loadError('donations')));
+
+  const expQ = query(collection(db, 'expenses'), orderBy('date', 'desc'));
+  unsubscribers.push(onSnapshot(expQ, (snap)=>{
+    data.expenses = snap.docs.map(d=>({ id: d.id, ...d.data({ serverTimestamps:'estimate' }) }));
+    renderAll();
+  }, loadError('expenses')));
+
+  unsubscribers.push(onSnapshot(doc(db,'settings','upi'), async (snap)=>{
+    upiSettings = snap.exists() ? snap.data() : null;
+    if(upiSettings){
+      document.getElementById('qrUpiId').value = upiSettings.upiId || '';
+      try{ upiSettings = { ...upiSettings, image: await loadImage(upiSettings.imageId) }; }
+      catch(err){ console.error(err); }
+    }
+    renderQr();
+  }, loadError('the UPI QR code')));
+}
+function renderAll(){ renderStats(); renderDonations(); renderExpenses(); renderReports(); renderAudit(); }
+
+/* ---------- AUDITED WRITES ----------
+   Every change is saved together with its audit record in one transaction.
+   The Firestore rules reject a change that arrives without it. */
+const FIELDS = {
+  donations: ['name','phone','amount','mode','status','date','collectedBy','upiRef','receiptNo'],
+  expenses: ['desc','amount','date','mode','paidBy','proofId'],
+  settings: ['upiId','imageId']
+};
+function pick(type, obj){
+  const out = {};
+  FIELDS[type].forEach(k=>{ if(obj[k] !== undefined) out[k] = obj[k]; });
+  return out;
+}
+function auditRecord(action, type, id, before, after){
+  const u = auth.currentUser;
+  return { action, entryType:type, entryId:id, before, after, byUid:u.uid, byEmail:u.email, at:serverTimestamp() };
+}
+async function withRetry(fn){
+  for(let attempt=1; ; attempt++){
+    try{ return await fn(); }
+    catch(err){
+      // two people saving at the same moment can clash on the receipt counter
+      if(attempt >= 4 || !['permission-denied','aborted','failed-precondition'].includes(err.code)) throw err;
+      await new Promise(r=>setTimeout(r, 250*attempt + Math.random()*250));
+    }
+  }
+}
+function putImage(tx, image){
+  const ref = doc(collection(db,'images'));
+  tx.set(ref, { data:image, byUid:auth.currentUser.uid, at:serverTimestamp() });
+  return ref.id;
+}
+async function loadImage(id){
+  const snap = await getDoc(doc(db,'images',id));
+  if(!snap.exists() || !String(snap.data().data).startsWith('data:image/')) throw new Error('Image not found');
+  return snap.data().data;
+}
+// Creates a record, or edits it when it already exists.
+function saveEntry(type, id, changes, image){
+  return withRetry(()=> runTransaction(db, async (tx)=>{
+    const ref = id ? doc(db,type,id) : doc(collection(db,type));
+    const snap = await tx.get(ref);
+    const exists = snap.exists();
+    if(id && !exists && type !== 'settings') throw new Error('This record was already deleted.');
+    const isNewDonation = type === 'donations' && !exists;
+    const counterRef = doc(db,'counters','receipts');
+    const counter = isNewDonation ? await tx.get(counterRef) : null;
+    const auditRef = doc(collection(db,'auditLog'));
+    const extra = {};
+    if(isNewDonation){
+      extra.receiptNo = (counter.exists() ? counter.data().last : 0) + 1;
+      tx.set(counterRef, { last:extra.receiptNo, lastDonationId:ref.id });
+    }
+    if(image) extra[type === 'settings' ? 'imageId' : 'proofId'] = putImage(tx, image);
+    const fields = { ...changes, ...extra };
+    const u = auth.currentUser;
+    const stamp = exists
+      ? { updatedByUid:u.uid, updatedByEmail:u.email, updatedAt:serverTimestamp() }
+      : { createdByUid:u.uid, createdByEmail:u.email, createdAt:serverTimestamp() };
+    const merged = { ...(exists ? snap.data() : {}), ...fields };
+    const write = { ...fields, ...stamp, lastAuditId:auditRef.id };
+    if(exists) tx.update(ref, write); else tx.set(ref, write);
+    tx.set(auditRef, auditRecord(exists ? 'edited' : 'added', type, ref.id, exists ? snap.data() : null, pick(type, merged)));
+    return { id:ref.id, ...merged };
+  }));
+}
+function removeEntry(type, id){
+  return withRetry(()=> runTransaction(db, async (tx)=>{
+    const ref = doc(db,type,id);
+    const snap = await tx.get(ref);
+    if(!snap.exists()) return;
+    tx.set(doc(db,'auditLog',`del_${type}_${id}`), auditRecord('deleted', type, id, snap.data(), null));
+    tx.delete(ref);
+  }));
+}
+
+/* ---------- TABS / TOGGLES / FILTERS ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.tab).classList.add('active');
+  });
+});
+document.querySelectorAll('.sel-mode').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.sel-mode').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    currentMode = btn.dataset.mode;
+  });
+});
+document.querySelectorAll('.sel-emode').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.sel-emode').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    currentExpenseMode = btn.dataset.mode;
+  });
+});
+document.querySelectorAll('.sel-status').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.sel-status').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    currentStatus = btn.dataset.status;
+  });
+});
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    renderDonations();
+  });
+});
+document.getElementById('auditSearch').addEventListener('input', renderAudit);
+document.querySelectorAll('.sel-mode, .sel-status').forEach(b=> b.addEventListener('click', updateUpiBox));
+document.getElementById('donorSearch').addEventListener('input', renderDonations);
+
+/* ---------- ADD / EDIT / DELETE ---------- */
+function resetDonationForm(){
+  document.getElementById('donationForm').reset();
+  document.getElementById('dDate').value = todayStr();
+  document.querySelectorAll('.sel-mode').forEach(b=>b.classList.remove('selected'));
+  document.querySelector('.sel-mode[data-mode="cash"]').classList.add('selected');
+  currentMode = 'cash';
+  document.querySelectorAll('.sel-status').forEach(b=>b.classList.remove('selected'));
+  document.querySelector('.sel-status[data-status="completed"]').classList.add('selected');
+  currentStatus = 'completed';
+  editingDonationId = null;
+  document.getElementById('dSubmitBtn').textContent = 'Add donation';
+  document.getElementById('dSubmitBtn').disabled = false;
+  document.getElementById('dCancelEditBtn').style.display = 'none';
+  updateUpiBox();
+}
+function updateUpiBox(){
+  document.getElementById('upiBox').style.display = currentMode === 'upi' ? 'block' : 'none';
+}
+function renderQr(){
+  const img = document.getElementById('upiQrImg');
+  const text = document.getElementById('upiQrText');
+  if(upiSettings && upiSettings.image){
+    img.src = upiSettings.image;
+    img.style.display = 'block';
+    text.textContent = upiSettings.upiId ? 'Scan to pay · UPI ID: ' + upiSettings.upiId : 'Scan to pay';
+  } else {
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    text.textContent = 'The organisation QR code has not been added yet. Ask an admin to upload it.';
+  }
+}
+function upiRefProblem(ref, ownId){
+  if(!/^[A-Z0-9]{6,35}$/.test(ref)) return 'Enter a valid UPI transaction reference (6–35 letters or numbers, no spaces).';
+  const other = data.donations.find(d=>d.id !== ownId && d.upiRef === ref);
+  return other ? `This UPI reference is already used on receipt ${receiptId(other)} (${other.name}).` : '';
+}
+
+window.editDonation = function(id){
+  const d = data.donations.find(x=>x.id===id);
+  if(!d || !isAdmin) return;
+  editingDonationId = id;
+  document.getElementById('dName').value = d.name;
+  document.getElementById('dPhone').value = d.phone || '';
+  document.getElementById('dAmount').value = d.amount;
+  document.getElementById('dCollectedBy').value = d.collectedBy || '';
+  document.getElementById('dDate').value = d.date;
+  document.querySelectorAll('.sel-mode').forEach(b=>b.classList.remove('selected'));
+  document.querySelector(`.sel-mode[data-mode="${d.mode}"]`).classList.add('selected');
+  currentMode = d.mode;
+  document.querySelectorAll('.sel-status').forEach(b=>b.classList.remove('selected'));
+  document.querySelector(`.sel-status[data-status="${d.status}"]`).classList.add('selected');
+  currentStatus = d.status;
+  document.getElementById('dUpiRef').value = d.upiRef || '';
+  updateUpiBox();
+  document.getElementById('dSubmitBtn').textContent = 'Save changes';
+  document.getElementById('dCancelEditBtn').style.display = 'inline-block';
+  document.getElementById('dPostAddAction').innerHTML = '';
+  document.querySelector('#view-donations .card h2').scrollIntoView({behavior:'smooth', block:'start'});
+};
+
+document.getElementById('dCancelEditBtn').addEventListener('click', ()=>{
+  resetDonationForm();
+  document.getElementById('dPostAddAction').innerHTML = '';
+});
+
+document.getElementById('donationForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const btn = document.getElementById('dSubmitBtn');
+  const name = document.getElementById('dName').value.trim();
+  const phone = document.getElementById('dPhone').value.trim();
+  const collectedBy = document.getElementById('dCollectedBy').value.trim();
+  const amount = parseFloat(document.getElementById('dAmount').value);
+  const date = document.getElementById('dDate').value;
+  if(!name || !amount || amount<=0) return;
+
+  const isEdit = !!editingDonationId;
+  const upiRef = currentMode === 'upi' ? document.getElementById('dUpiRef').value.replace(/\s/g,'').toUpperCase() : '';
+  const old = isEdit ? data.donations.find(x=>x.id===editingDonationId) : null;
+  // older UPI records saved without a reference can still be edited
+  const legacy = old && old.mode === 'upi' && old.status === 'completed' && !old.upiRef;
+  if(currentMode === 'upi' && (upiRef || (currentStatus === 'completed' && !legacy))){
+    const problem = upiRefProblem(upiRef, editingDonationId);
+    if(problem){ alert(problem); return; }
+  }
+  btn.disabled = true; btn.textContent = isEdit ? 'Saving…' : 'Adding…';
+  try{
+    const payload = { name, phone, amount, mode: currentMode, status: currentStatus, date, collectedBy, upiRef };
+    const postBox = document.getElementById('dPostAddAction');
+    const saved = await saveEntry('donations', editingDonationId, payload);
+    if(isEdit){
+      postBox.innerHTML = `<div class="post-add-box">Donation updated ✅</div>`;
+    } else if(saved.status === 'completed'){
+      const wa = phone
+        ? `<br><a class="link-btn wa" href="${whatsappReceiptUrl(saved)}" target="_blank" rel="noopener">Send WhatsApp receipt to ${escapeHtml(name)}</a>`
+        : '';
+      postBox.innerHTML = `<div class="post-add-box">Donation added ✅ Receipt ID: <b>${receiptId(saved)}</b><br><button type="button" class="link-btn edit" id="newReceiptBtn">Download / Print receipt</button>${wa}</div>`;
+      document.getElementById('newReceiptBtn').addEventListener('click', ()=> showReceipt(saved));
+    } else {
+      postBox.innerHTML = `<div class="post-add-box">Donation added as Pending ✅ Receipt ID: <b>${receiptId(saved)}</b>. The receipt is available once an admin marks it Completed.</div>`;
+    }
+    resetDonationForm();
+  }catch(err){
+    alert((isEdit ? 'Could not save changes: ' : 'Could not add donation: ') + err.message);
+    btn.disabled = false; btn.textContent = isEdit ? 'Save changes' : 'Add donation';
+  }
+});
+
+function resetExpenseForm(){
+  document.getElementById('expenseForm').reset();
+  document.getElementById('eDate').value = todayStr();
+  document.querySelectorAll('.sel-emode').forEach(b=>b.classList.remove('selected'));
+  document.querySelector('.sel-emode[data-mode="cash"]').classList.add('selected');
+  currentExpenseMode = 'cash';
+  editingExpenseId = null;
+  document.getElementById('eSubmitBtn').textContent = 'Add expense';
+  document.getElementById('eSubmitBtn').disabled = false;
+  document.getElementById('eCancelEditBtn').style.display = 'none';
+}
+
+window.editExpense = function(id){
+  const ex = data.expenses.find(x=>x.id===id);
+  if(!ex || !isAdmin) return;
+  document.getElementById('eProof').value = '';
+  editingExpenseId = id;
+  document.getElementById('eDesc').value = ex.desc;
+  document.getElementById('eAmount').value = ex.amount;
+  document.getElementById('ePaidBy').value = ex.paidBy || '';
+  document.getElementById('eDate').value = ex.date;
+  document.querySelectorAll('.sel-emode').forEach(b=>b.classList.remove('selected'));
+  document.querySelector(`.sel-emode[data-mode="${ex.mode || 'cash'}"]`).classList.add('selected');
+  currentExpenseMode = ex.mode || 'cash';
+  document.getElementById('eSubmitBtn').textContent = 'Save changes';
+  document.getElementById('eCancelEditBtn').style.display = 'inline-block';
+  document.querySelector('#view-expenses .card h2').scrollIntoView({behavior:'smooth', block:'start'});
+};
+
+document.getElementById('eCancelEditBtn').addEventListener('click', ()=> resetExpenseForm());
+
+document.getElementById('expenseForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const btn = document.getElementById('eSubmitBtn');
+  const desc = document.getElementById('eDesc').value.trim();
+  const paidBy = document.getElementById('ePaidBy').value.trim();
+  const amount = parseFloat(document.getElementById('eAmount').value);
+  const date = document.getElementById('eDate').value;
+  if(!desc || !amount || amount<=0) return;
+
+  const isEdit = !!editingExpenseId;
+  btn.disabled = true; btn.textContent = isEdit ? 'Saving…' : 'Adding…';
+  try{
+    const payload = { desc, amount, date, mode: currentExpenseMode, paidBy };
+    const file = document.getElementById('eProof').files[0];
+    const image = file ? await compressImage(file, 1600) : null;
+    await saveEntry('expenses', editingExpenseId, payload, image);
+    resetExpenseForm();
+  }catch(err){
+    alert((isEdit ? 'Could not save changes: ' : 'Could not add expense: ') + err.message);
+    btn.disabled = false; btn.textContent = isEdit ? 'Save changes' : 'Add expense';
+  }
+});
+
+window.toggleStatus = async function(id){
+  const don = data.donations.find(d=>d.id===id);
+  if(!don || !isAdmin) return;
+  const changes = { status: don.status === 'completed' ? 'pending' : 'completed' };
+  if(changes.status === 'completed' && don.mode === 'upi' && !don.upiRef){
+    const entered = prompt('Enter the UPI transaction reference (UTR):');
+    if(entered === null) return;
+    changes.upiRef = entered.replace(/\s/g,'').toUpperCase();
+    const problem = upiRefProblem(changes.upiRef, id);
+    if(problem){ alert(problem); return; }
+  }
+  try{ await saveEntry('donations', id, changes); }
+  catch(err){ alert('Could not update: ' + err.message); }
+};
+window.deleteDonation = async function(id){
+  if(!isAdmin || !confirm('Remove this donation record?')) return;
+  try{ await removeEntry('donations', id); }
+  catch(err){ alert('Could not delete: ' + err.message); }
+};
+window.deleteExpense = async function(id){
+  if(!isAdmin || !confirm('Remove this expense record?')) return;
+  try{ await removeEntry('expenses', id); }
+  catch(err){ alert('Could not delete: ' + err.message); }
+};
+
+/* ---------- IMAGES, VIEWER, RECEIPT ---------- */
+async function compressImage(file, maxSide){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = new Image();
+    img.src = url;
+    await img.decode().catch(()=>{ throw new Error('This file could not be read as a photo. Use a JPG or PNG.'); });
+    let side = maxSide, quality = 0.85;
+    while(side >= 500){
+      const scale = Math.min(1, side / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width*scale); c.height = Math.round(img.height*scale);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img,0,0,c.width,c.height);
+      const out = c.toDataURL('image/jpeg', quality);
+      if(out.length < 700000) return out;
+      side = Math.round(side*0.8); quality = 0.75;
+    }
+    throw new Error('The photo is too large. Take a smaller one and try again.');
+  } finally { URL.revokeObjectURL(url); }
+}
+function openViewer(src, filename){
+  document.getElementById('viewerImg').src = src;
+  const a = document.getElementById('viewerDownload');
+  a.href = src; a.download = filename;
+  document.getElementById('viewer').classList.add('open');
+}
+function closeViewer(){ document.getElementById('viewer').classList.remove('open'); }
+document.getElementById('viewerClose').addEventListener('click', closeViewer);
+document.getElementById('viewerPrint').addEventListener('click', ()=> window.print());
+window.addEventListener('beforeprint', ()=>{
+  if(document.getElementById('viewer').classList.contains('open')) document.body.classList.add('printing');
+});
+window.addEventListener('afterprint', ()=> document.body.classList.remove('printing'));
+
+window.viewProof = async function(imageId){
+  try{ openViewer(await loadImage(imageId), `bill-${imageId}.jpg`); }
+  catch(err){ alert('Could not open the bill: ' + err.message); }
+};
+// Older records have no number, so their ID comes from the database record ID.
+function receiptId(d){
+  return d.receiptNo ? 'NGY-' + String(d.receiptNo).padStart(5,'0') : 'NGY-OLD-' + d.id;
+}
+async function showReceipt(d){
+  await document.fonts.ready;
+  const rows = [
+    ['Receipt ID', receiptId(d)],
+    ['Date', fmtDate(d.date)],
+    ['Received from', d.name],
+    ['Payment mode', d.mode === 'upi' ? 'UPI' : 'Cash'],
+    ...(d.upiRef ? [['UPI reference', d.upiRef]] : []),
+    ...(d.collectedBy ? [['Collected by', d.collectedBy]] : []),
+    ['Status', 'Completed']
+  ];
+  const W = 900, H = 520 + rows.length*74;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFFDF8'; g.fillRect(0,0,W,H);
+  g.strokeStyle = '#C89B3C'; g.lineWidth = 6; g.strokeRect(18,18,W-36,H-36);
+  g.fillStyle = '#7A1F2B'; g.fillRect(34,34,W-68,150);
+  g.textAlign = 'center';
+  g.fillStyle = '#FBF3E6'; g.font = "46px 'Rozha One', serif"; g.fillText('New Generation Youth', W/2, 105);
+  g.fillStyle = '#E9D9AE'; g.font = "26px 'Work Sans', sans-serif"; g.fillText('Ganesh Chanda Receipt', W/2, 150);
+  let y = 250;
+  rows.forEach(([label, value])=>{
+    g.textAlign = 'left'; g.fillStyle = '#6B584C'; g.font = "25px 'Work Sans', sans-serif";
+    g.fillText(label, 70, y);
+    let size = 28;
+    g.textAlign = 'right'; g.fillStyle = '#2B1B14';
+    do{ g.font = `600 ${size}px 'Work Sans', sans-serif`; size--; }
+    while(g.measureText(String(value)).width > 520 && size > 14);
+    g.fillText(String(value), W-70, y, 520);
+    g.fillStyle = '#E7DCC7'; g.fillRect(70, y+26, W-140, 2);
+    y += 74;
+  });
+  g.textAlign = 'center';
+  g.fillStyle = '#7A1F2B'; g.font = "700 70px 'Work Sans', sans-serif"; g.fillText(formatINR(d.amount), W/2, y+80);
+  g.font = "34px 'Rozha One', serif"; g.fillText('Thank you · Ganpati Bappa Morya 🙏', W/2, y+175);
+  openViewer(c.toDataURL('image/png'), `receipt-${receiptId(d)}.png`);
+}
+window.printReceipt = function(id){
+  const d = data.donations.find(x=>x.id===id);
+  if(d && d.status === 'completed') showReceipt(d);
+};
+
+document.getElementById('qrForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  if(!isAdmin) return;
+  const btn = document.getElementById('qrSubmitBtn');
+  const file = document.getElementById('qrFile').files[0];
+  const upiId = document.getElementById('qrUpiId').value.trim();
+  if(!file && !upiSettings){ alert('Choose the QR code image first.'); return; }
+  btn.disabled = true;
+  try{
+    const image = file ? await compressImage(file, 1200) : null;
+    await saveEntry('settings', 'upi', { upiId }, image);
+    document.getElementById('qrFile').value = '';
+    alert('QR code saved.');
+  }catch(err){ alert('Could not save the QR code: ' + err.message); }
+  btn.disabled = false;
+});
+
+/* ---------- RENDER ---------- */
+function whatsappReceiptUrl(d){
+  const digits = (d.phone || '').replace(/\D/g,'');
+  let number = digits;
+  if(digits.length === 10) number = '91' + digits; // assume India if no country code given
+  const modeTelugu = d.mode === 'cash' ? 'నగదు' : 'యూపీఐ';
+  const msg = `నమస్తే ${d.name} గారు,\n\n*న్యూ జనరేషన్ యూత్* కు మీరు అందించిన గణేష్ చందా విజయవంతంగా అందింది.\n\nరసీదు సంఖ్య: ${receiptId(d)}\nమొత్తం: ${formatINR(d.amount)}\nచెల్లింపు విధానం: ${modeTelugu}\nతేదీ: ${fmtDate(d.date)}\nస్థితి: పూర్తయింది ✅\n\nఇదే మీ రసీదు. ధన్యవాదాలు! గణపతి బప్పా మోరియా! 🙏`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
+}
+
+function renderStats(){
+  const collected = data.donations.filter(d=>d.status==='completed').reduce((s,d)=>s+Number(d.amount),0);
+  const pending = data.donations.filter(d=>d.status==='pending').reduce((s,d)=>s+Number(d.amount),0);
+  const cash = data.donations.filter(d=>d.status==='completed' && d.mode==='cash').reduce((s,d)=>s+Number(d.amount),0);
+  const upi = data.donations.filter(d=>d.status==='completed' && d.mode==='upi').reduce((s,d)=>s+Number(d.amount),0);
+  const expenses = data.expenses.reduce((s,e)=>s+Number(e.amount),0);
+  document.getElementById('statCollected').textContent = formatINR(collected);
+  document.getElementById('statPending').textContent = formatINR(pending);
+  document.getElementById('statCash').textContent = formatINR(cash);
+  document.getElementById('statUpi').textContent = formatINR(upi);
+  document.getElementById('statExpenses').textContent = formatINR(expenses);
+  document.getElementById('statBalance').textContent = formatINR(collected - expenses);
+}
+
+function renderDonations(){
+  const list = document.getElementById('donationList');
+  const q = document.getElementById('donorSearch').value.trim().toLowerCase();
+
+  // Serial numbers assigned by chronological order (oldest = #1), stable across filters/search,
+  // and applies automatically to previously recorded donations too — no data migration needed.
+  const serialMap = {};
+  data.donations.slice().reverse().forEach((d,i)=>{ serialMap[d.id] = i+1; });
+
+  let items = data.donations.slice();
+  if(q) items = items.filter(d=>[d.name, receiptId(d), d.upiRef || ''].some(v=>v.toLowerCase().includes(q)));
+  if(currentFilter === 'completed') items = items.filter(d=>d.status==='completed');
+  else if(currentFilter === 'pending') items = items.filter(d=>d.status==='pending');
+  else if(currentFilter === 'cash') items = items.filter(d=>d.mode==='cash');
+  else if(currentFilter === 'upi') items = items.filter(d=>d.mode==='upi');
+
+  if(items.length === 0){
+    list.innerHTML = '<div class="empty">No donations found. Try a different search or filter.</div>';
+    return;
+  }
+  list.innerHTML = items.map(d=>`
+    <div class="entry">
+      <div class="entry-top">
+        <div>
+          <div class="entry-name">#${serialMap[d.id]} · ${escapeHtml(d.name)}</div>
+          <div class="entry-meta">${d.phone ? escapeHtml(d.phone)+' · ' : ''}${fmtDate(d.date)}${d.collectedBy ? ' · Collected by '+escapeHtml(d.collectedBy) : ''}</div>
+          <div class="entry-meta">Receipt ID ${escapeHtml(receiptId(d))}${d.upiRef ? ' · UPI ref '+escapeHtml(d.upiRef) : ''}</div>
+          ${historyLine(d)}
+        </div>
+        <div class="entry-amount">${formatINR(d.amount)}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <span class="badge ${d.mode}">${d.mode.toUpperCase()}</span>
+        <span class="badge ${d.status}">${d.status === 'completed' ? 'Completed' : 'Pending'}</span>
+      </div>
+      <div class="entry-actions">
+        ${d.status==='completed' ? `<button class="link-btn edit" onclick="printReceipt('${d.id}')">Download / Print receipt</button>` : ''}
+        <button class="link-btn admin-only ${d.status==='completed'?'revert':'complete'}" onclick="toggleStatus('${d.id}')">
+          ${d.status==='completed' ? 'Mark pending' : 'Mark completed'}
+        </button>
+        ${(d.status==='completed' && d.phone) ? `<a class="link-btn wa" href="${whatsappReceiptUrl(d)}" target="_blank" rel="noopener">Send WhatsApp receipt</a>` : ''}
+        <button class="link-btn edit admin-only" onclick="editDonation('${d.id}')">Edit</button>
+        <button class="link-btn del admin-only" onclick="deleteDonation('${d.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderExpenses(){
+  const list = document.getElementById('expenseList');
+  if(data.expenses.length === 0){
+    list.innerHTML = '<div class="empty">No expenses recorded yet.</div>';
+    return;
+  }
+  list.innerHTML = data.expenses.map(e=>`
+    <div class="entry">
+      <div class="entry-top">
+        <div>
+          <div class="entry-name">${escapeHtml(e.desc)}</div>
+          <div class="entry-meta">${fmtDate(e.date)}${e.paidBy ? ' · Paid by '+escapeHtml(e.paidBy) : ''}</div>
+          ${historyLine(e)}
+        </div>
+        <div class="entry-amount">${formatINR(e.amount)}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <span class="badge ${e.mode || 'cash'}">${(e.mode || 'cash').toUpperCase()}</span>
+      </div>
+      <div class="entry-actions">
+        ${e.proofId ? `<button class="link-btn complete" onclick="viewProof('${escapeHtml(e.proofId)}')">View bill</button>` : '<span class="entry-meta">No bill attached</span>'}
+        <button class="link-btn edit admin-only" onclick="editExpense('${e.id}')">Edit</button>
+        <button class="link-btn del admin-only" onclick="deleteExpense('${e.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderReports(){
+  const completed = data.donations.filter(d=>d.status==='completed');
+  const grandTotal = completed.reduce((s,d)=>s+Number(d.amount),0);
+  document.getElementById('reportGrandTotal').textContent = formatINR(grandTotal);
+
+  const byDay = {};
+  completed.forEach(d=>{
+    if(!byDay[d.date]) byDay[d.date] = { cash:0, upi:0, total:0, count:0 };
+    byDay[d.date].total += Number(d.amount);
+    byDay[d.date].count += 1;
+    byDay[d.date][d.mode] += Number(d.amount);
+  });
+  const days = Object.keys(byDay).sort((a,b)=> b.localeCompare(a));
+  document.getElementById('reportDayCount').textContent = days.length;
+
+  const dayList = document.getElementById('dayWiseList');
+  if(days.length === 0){
+    dayList.innerHTML = '<div class="empty">No completed donations yet.</div>';
+  } else {
+    dayList.innerHTML = days.map(date=>{
+      const d = byDay[date];
+      return `
+        <div class="entry">
+          <div class="entry-top">
+            <div>
+              <div class="entry-name">${fmtDate(date)}</div>
+              <div class="entry-meta">${d.count} donation${d.count>1?'s':''} · Cash ${formatINR(d.cash)} · UPI ${formatINR(d.upi)}</div>
+            </div>
+            <div class="entry-amount">${formatINR(d.total)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Collected by (volunteer-wise)
+  // Collected, expenses & remaining — unified by person
+  const byPerson = {};
+  function ensurePerson(key){
+    if(!byPerson[key]) byPerson[key] = { colCash:0, colUpi:0, colTotal:0, expCash:0, expUpi:0, expTotal:0 };
+    return byPerson[key];
+  }
+  completed.forEach(d=>{
+    const key = d.collectedBy && d.collectedBy.trim() ? d.collectedBy.trim() : 'Not recorded';
+    const p = ensurePerson(key);
+    p.colTotal += Number(d.amount);
+    p[d.mode === 'upi' ? 'colUpi' : 'colCash'] += Number(d.amount);
+  });
+  data.expenses.forEach(e=>{
+    const key = e.paidBy && e.paidBy.trim() ? e.paidBy.trim() : 'Not recorded';
+    const p = ensurePerson(key);
+    p.expTotal += Number(e.amount);
+    p[(e.mode || 'cash') === 'upi' ? 'expUpi' : 'expCash'] += Number(e.amount);
+  });
+  const names = Object.keys(byPerson).sort((a,b)=> byPerson[b].colTotal - byPerson[a].colTotal);
+  const personList = document.getElementById('personSummaryList');
+  if(names.length === 0){
+    personList.innerHTML = '<div class="empty">No donations or expenses recorded yet.</div>';
+  } else {
+    personList.innerHTML = names.map(name=>{
+      const p = byPerson[name];
+      const remaining = p.colTotal - p.expTotal;
+      return `
+        <div class="entry">
+          <div class="entry-top">
+            <div>
+              <div class="entry-name">${escapeHtml(name)}</div>
+              <div class="entry-meta">
+                Total money collected: Cash ${formatINR(p.colCash)} · UPI ${formatINR(p.colUpi)} · Total ${formatINR(p.colTotal)}<br>
+                Expenses: Cash ${formatINR(p.expCash)} · UPI ${formatINR(p.expUpi)} · Total ${formatINR(p.expTotal)}<br>
+                Remaining money: ${formatINR(remaining)}
+              </div>
+            </div>
+          </div>
+          <div class="entry-actions">
+            ${name !== 'Not recorded' ? `<button class="link-btn edit admin-only" data-name="${escapeHtml(name)}" onclick="editVolunteerName(this.dataset.name)">Edit name</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+window.editVolunteerName = async function(oldName){
+  if(!isAdmin) return;
+  const newName = prompt(`Rename "${oldName}" to:`, oldName);
+  if(!newName || !newName.trim() || newName.trim() === oldName) return;
+  const trimmed = newName.trim();
+  try{
+    // one at a time, so each change gets its own audit record
+    for(const d of data.donations.filter(d=> (d.collectedBy||'').trim() === oldName)){
+      await saveEntry('donations', d.id, { collectedBy: trimmed });
+    }
+    for(const e of data.expenses.filter(e=> (e.paidBy||'').trim() === oldName)){
+      await saveEntry('expenses', e.id, { paidBy: trimmed });
+    }
+  }catch(err){
+    alert('Could not rename everything: ' + err.message);
+  }
+};
+
+/* ---------- AUDIT DISPLAY ---------- */
+function fmtTime(ts){
+  return ts && ts.toDate ? ts.toDate().toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
+}
+function historyLine(r){
+  const parts = [];
+  if(r.createdByEmail) parts.push(`Added by ${r.createdByEmail}, ${fmtTime(r.createdAt)}`);
+  if(r.updatedByEmail) parts.push(`Last edited by ${r.updatedByEmail}, ${fmtTime(r.updatedAt)}`);
+  return `<div class="entry-meta">${parts.length ? parts.map(escapeHtml).join('<br>') : 'Recorded before audit trail'}</div>`;
+}
+const LABELS = { name:'Donor', phone:'Phone', amount:'Amount', mode:'Mode', status:'Status', date:'Date', collectedBy:'Collected by', upiRef:'UPI ref', receiptNo:'Receipt no.', desc:'Description', paidBy:'Paid by', proofId:'Bill photo', upiId:'UPI ID', imageId:'QR image' };
+function renderAudit(){
+  const list = document.getElementById('auditList');
+  if(!isAdmin){ list.innerHTML = ''; return; }
+  const q = document.getElementById('auditSearch').value.trim().toLowerCase();
+  const html = auditEntries.map(a=>{
+    const rec = a.after || a.before || {};
+    const kind = { donations:'donation', expenses:'expense', settings:'UPI QR code' }[a.entryType] || a.entryType;
+    const title = a.entryType === 'donations' ? `${receiptId({ ...rec, id:a.entryId })} · ${rec.name}` : (rec.desc || '');
+    const text = `${a.byEmail} ${title} ${a.action} ${kind}`.toLowerCase();
+    if(q && !text.includes(q)) return '';
+    const changes = FIELDS[a.entryType].map(k=>{
+      const was = a.before ? a.before[k] : undefined;
+      const now = a.after ? a.after[k] : undefined;
+      if(a.action === 'edited' && (was ?? '') === (now ?? '')) return '';
+      const shown = v => v === undefined || v === '' ? '—' : escapeHtml(v);
+      if(k === 'proofId' || k === 'imageId'){
+        const link = (id, label) => id ? `<button class="link-btn edit" onclick="viewProof('${escapeHtml(id)}')">${label}</button>` : '—';
+        if(!was && !now) return '';
+        return `${LABELS[k]}: ${a.action === 'edited' ? link(was,'old') + ' → ' + link(now,'new') : link(now || was,'view')}`;
+      }
+      return `${LABELS[k]}: ${a.action === 'edited' ? shown(was) + ' → ' + shown(now) : shown(now ?? was)}`;
+    }).filter(Boolean).join('<br>');
+    return `
+      <div class="entry">
+        <div class="entry-name">${escapeHtml(a.action.toUpperCase())} ${escapeHtml(kind)}${title ? ' · ' + escapeHtml(title) : ''}</div>
+        <div class="entry-meta">${escapeHtml(a.byEmail)} · ${fmtTime(a.at)}</div>
+        <div class="entry-meta" style="margin-top:6px;">${changes || 'No field changes'}</div>
+      </div>`;
+  }).join('');
+  list.innerHTML = html || '<div class="empty">No audit records found.</div>';
+}
+</script>
+
+</body>
+</html>
